@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en-US" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Arizonia&family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Manrope:wght@200..800&family=Overpass:ital,wght@0,100..900;1,100..900&family=Sen:wght@400..800&family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style type="text/tailwindcss">
+        :root {
+          --bg: #EEF0F8;
+          --panel: #E3E7F5;
+          --text: #f3f2ee;
+          --muted: #56608A;
+          --soft: #737985;
+          --ink: #1A2140;
+          --line: #C9CFE6;
+          --accent: oklch(54.6% 0.245 262.881);
+          --accent-ink: #fff;
+          --hi: #FFD84D;
+          --on-hi: #1A2140;
+          --header-bg: rgba(238, 240, 248, .86);
+          --nav-after: #E8EBFA;
+          --tag: #56608A;
+          --nav-current-bg: #2E4BFF;
+          --nav-current-ink: #fff;
+          --header-h: 4rem;
+          --header-title: oklch(100% 0 0);
+          --hero-title: oklch(58.8% 0.158 241.966);
+          --text: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+          --heading: "Manrope", sans-serif;
+          --heading-alt: "Bricolage Grotesque", sans-serif;
+          --sub-heading: "Instrument Sans", sans-serif;
+          --kicker: "Overpass", sans-serif;
+          --mono: "DM Mono", monospace;
+          --hand: "Arizonia", cursive;
+          --hand-thin: "Tangerine", cursive;
+          --font: "Sen", sans-serif;
+          --tag: "Canterall", sans-serif;
+          
+          
+      
+          
+          padding-bottom: env(safe-area-inset-bottom, 0px);
+          color-scheme: light;
+        }
+        @media (prefers-color-scheme: dark) {
+          :root:not([data-theme="light"]) {
+            --bg: #10142A;
+            --panel: #181E3C;
+            --text: #f3f2ee;
+            --muted: #98A2D0;
+            --soft: #737985;
+            --ink: #E8EBFA;
+            --line: #2B3363;
+            --accent: #c6f36b;
+            --accent-ink: #10142A;
+            --hi: #FFD84D;
+            --on-hi: #1A2140;
+            --header-bg: rgba(16, 20, 42, .86);
+            --nav-after: #E8EBFA;
+            --tag-color: #98A2D0;
+            --nav-current-bg: #8FA0FF;
+            --nav-current-ink: #10142A;
+            --header-title: oklch(100% 0 0);
+            --hero-title: #c6f36b; /* Opsional: disamakan agar konsisten saat otomatis dark */
+            --text: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            --heading: "Manrope", sans-serif;
+            --heading-alt: "Bricolage Grotesque", sans-serif;
+            --sub-heading: "Instrument Sans", sans-serif;
+            --kicker: "Overpass", sans-serif;
+            --mono: "DM Mono", monospace;
+            --hand: "Arizonia", cursive;
+            --hand-thin: "Tangerine", cursive;
+            --font: "Sen", sans-serif;
+            --tag: "Canterall", sans-serif;
+            color-scheme: dark;
+          }
+        }
+        :root[data-theme="dark"] {
+          --bg: #10142A;
+          --panel: #181E3C;
+          --text: #f3f2ee;
+          --muted: #98A2D0;
+          --soft: #737985;
+          --ink: #E8EBFA;
+          --line: #2B3363;
+          --accent: #c6f36b;
+          --accent-ink: #10142A;
+          --hi: #FFD84D;
+          --on-hi: #1A2140;
+          --header-bg: rgba(16, 20, 42, .86);
+          --nav-after: #E8EBFA;
+          --tag-color: #98A2D0;
+          --nav-current-bg: #8FA0FF;
+          --nav-current-ink: #10142A;
+          --header-h: 4rem;
+          --header-title: oklch(100% 0 0);
+          --hero-title: #c6f36b;
+          --text: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, Roboto, 'Poppins', Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+          --heading: "Manrope", sans-serif;
+          --heading-alt: "Bricolage Grotesque", sans-serif;
+          --sub-heading: "Instrument Sans", sans-serif;
+          --kicker: "Overpass", sans-serif;
+          --mono: "DM Mono", monospace;
+          --hand: "Arizonia", cursive;
+          --hand-thin: "Tangerine", cursive;
+          --font: "Sen", sans-serif;
+          --tag: "Canterall", sans-serif;
+          color-scheme: dark;
+        }
+        @theme inline {
+          /* Warna Utama & Permukaan */
+          --color-bg: var(--bg);
+          --color-panel: var(--panel);
+          --color-text: var(--text);
+          --color-muted: var(--muted);
+          --color-soft: var(--soft);
+          --color-ink: var(--ink);
+          --color-line: var(--line);
+          /* Warna Aksen & Highlight */
+          --color-accent: var(--accent);
+          --color-accent-ink: var(--accent-ink);
+          --color-hi: var(--hi);
+          --color-on-hi: var(--on-hi);
+          /* Warna Header & Navigasi */
+          --color-header-bg: var(--header-bg);
+          --color-header-title: var(--header-title);
+          --color-hero-title: var(--hero-title);
+          --color-nav-after: var(--nav-after);
+          --color-tag: var(--tag-color);
+          --color-nav-current-bg: var(--nav-current-bg);
+          --color-nav-current-ink: var(--nav-current-ink);
+          /* Ukuran / Spacing */
+          --spacing-header: var(--header-h);
+          /* Tipografi */
+          --font-text: var(--text);
+          --font-heading: var(--heading);
+          --font-heading-alt: var(--heading-alt);
+          --font-sub-heading: var(--sub-heading);
+          --font-kicker: var(--kicker);
+          --font-hand-thin: var(--hand-thin);
+          --font-hand: var(--hand);
+          --font-font: var(--font);
+          --font-mono: var(--mono);
+          --font-tag-font: var(--tag);
+        }
+        @custom-variant dark {
+            &:where([data-theme="dark"], [data-theme="dark"] *) {
+                @slot;
+            }
+            @media (prefers-color-scheme: dark) {
+                &:where(:not([data-theme="light"], [data-theme="light"] *)) {
+                @slot;
+                }
+            }
+        }
+        @custom-variant hover (&:hover);
+        section {
+            @apply w-full h-auto mx-0 my-0 px-5 py-8 sm:px-8 sm:py-10 lg:px-12 lg:py-14 bg-panel
+        }
+        
+    </style>
+
+    <link rel="icon" href="./assets/icon/logo_icon.png">
+    <link rel="stylesheet" type="text/css" href="./src/css/style.css">
+    <title>Mulya Hermawan | Portofolio</title>
+</head>
+
+<body class="w-full min-h-screen bg-bg text-ink font-text antialiased overflow-x-hidden">
+    <div id="wrapper" class="w-full min-h-screen flex flex-col" aria-label="wrapper" aria-roledescription="part of container or wrapper in body, for all container body">
+        <header class="w-full h-[var(--header-h)] fixed top-0 left-0 lg:flex lg:items-center lg:justify-between backdrop-blur-md bg-on-hi/27 border-b border-line/30" aria-label="header" aria-roledescription="part of header in body">
+            <div class="w-full max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-10 flex flex-row items-center justify-between gap-4" aria-label="header container" aria-roledescription="for header wrapper">
+                
+                <!-- Logo -->
+                <a href="#" class="h-full tracking-tight flex items-center gap-2.5 shrink-0">
+                    <span class="h-9 sm:h-11 inline-block animate__animated animate__fadeInLeft">
+                        <img src="./assets/icon/logo_1.png" alt="logo" class="block dark:hidden w-auto h-full object-contain" />
+                        <img src="./assets/icon/logo_2.png" alt="logo" class="hidden dark:block w-auto h-full object-contain" />
+                    </span>
+                    <span class="uppercase font-bold text-xs sm:text-sm text-ink font-font flex items-center text-left animate__animated animate__zoomIn">
+                        <span class="text-white dark:text-header-title">Mulya /</span>
+                        <span class="text-hero-title ml-1">portofolio</span>
+                    </span>
+                </a>
+                
+                <!-- Navigasi Menu -->
+                <nav id="nav-menu-lg" class="hidden lg:flex justify-center items-center px-2 py-1.5 rounded-none bg-[rgba(9,11,16,0.58)] animate__animated animate__fadeInDown">
+                    <ul class="w-full lg:flex items-center justify-around gap-1 xl:gap-2">
+                        <li><a href="#" class="block px-3.5 py-2 rounded-none text-sm font-medium text-text hover:text-accent transition-colors duration-300">Home</a></li>
+                        <li><a href="#about" class="block px-3.5 py-2 rounded-none text-sm font-medium text-text hover:text-accent transition-colors duration-300">About</a></li>
+                        <li><a href="#skills" class="block px-3.5 py-2 rounded-none text-sm font-medium text-text hover:text-accent transition-colors duration-300">Skills</a></li>
+                        <li><a href="#project" class="block px-3.5 py-2 rounded-none text-sm font-medium text-text hover:text-accent transition-colors duration-300">Project</a></li>
+                        <li><a href="#contact" class="block px-3.5 py-2 rounded-none text-sm font-medium text-text hover:text-accent transition-colors duration-300">Contact</a></li>
+                    
+                    </ul>
+                </nav>
+                
+                <!-- Action Buttons -->
+                <div class="flex flex-row items-center shrink-0 gap-1.5 sm:gap-2.5 animate__animated animate__fadeInRight">
+                    
+                    <!-- 1. Button Theme -->
+                    <button id="theme-toggle" type="button" aria-label="Ubah tema warna" class="w-10 h-10 rounded-none text-ink hover:text-accent flex items-center justify-center transition-all cursor-pointer">
+                        <i id="theme-icon" class="fa-solid fa-moon text-base"></i>
+                    </button>
+                    
+                    <!-- 2. Button Menu -->
+                    <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Buka menu navigasi" class="w-10 h-10 rounded-none text-ink hover:text-accent flex lg:hidden items-center justify-center transition-all cursor-pointer">
+                        <i id="menu-icon" class="fa-solid fa-bars fa-lg text-base"></i>
+                    </button>
+                    
+                </div>
+            </div>
+            
+            
+        </header>
+        
+        <!-- Navigasi Menu -->
+        <nav id="nav-menu" aria-label="Navigasi Utama" aria-roledescription="navigation menu" class="hidden w-full h-auto fixed top-[var(--header-h)] left-0 bg-[rgba(0,0,0,0.09)] backdrop-blur-[2px] px-4 py-3 shadow-lg border-b border-white/10 animate__animated animate__zoomInDown">
+            <ul class="w-full max-w-7xl mx-auto text-left flex flex-col gap-1">
+                <li><a href="#" class="block px-4 py-3 rounded-none font-medium text-white hover:bg-white/10 hover:text-accent transition-colors duration-300 cursor-pointer">Home</a></li>
+                <li><a href="#about" class="block px-4 py-3 rounded-none font-medium text-white hover:bg-white/10 hover:text-accent transition-colors duration-300 cursor-pointer">About</a></li>
+                <li><a href="#skills" class="block px-4 py-3 rounded-none font-medium text-white hover:bg-white/10 hover:text-accent transition-colors duration-300 cursor-pointer">Skills</a></li>
+                <li><a href="#project" class="block px-4 py-3 rounded-none font-medium text-white hover:bg-white/10 hover:text-accent transition-colors duration-300 cursor-pointer">Project</a></li>
+                <li><a href="#contact" class="block px-4 py-3 rounded-none font-medium text-white hover:bg-white/10 hover:text-accent transition-colors duration-300 cursor-pointer">Contact</a></li>
+                
+            </ul>
+        </nav>
+        
+        <div id="hero" class="relative w-full min-h-[760px] min-h-[min(900px,100svh)] pt-[var(--header-h)] flex flex-col justify-between" aria-label="hero" aria-roledescription="hero part of body">
+            <div id="hero-media" class="w-full absolute inset-0 overflow-hidden">
+                <video id="video" autoplay muted loop playsinline class="w-full h-full absolute inset-0 object-cover">
+                    <source src="./assets/video/background.mp4" type="video/mp4" />
+                </video>
+                <div id="video-shade" class="absolute inset-0"></div>
+            </div>
+            <div class="relative w-full max-w-7xl mx-auto flex-1 px-6 sm:px-8 lg:px-12 py-10 sm:py-14 flex flex-col justify-between gap-10">
+                <div id="hero-body" class="w-full my-auto flex flex-col gap-6 sm:gap-8">
+                    <div class="w-full flex flex-col gap-5 sm:gap-6 items-start text-left">
+                        <h1 class="w-full font-extrabold text-shadow-sm animate__animated animate__fadeInLeft">
+                            <span class="font-sub-heading text-white">Mulya</span><br>
+                            <span class="font-sub-heading text-hero-title">Hermawan</span>
+                        </h1>
+                        <p class="max-w-xl text-slate-300 text-sm sm:text-base font-extralight animate__animated animate__fadeInLeft animate__slow">
+                            Pelajar TKJ yang sedang bertumbuh menjadi
+                            <span class="text-white font-semibold font-mono">Frontend Developer</span> — dengan tujuan jangka panjang menjadi
+                            <span class="text-accent font-semibold font-mono">Full-Stack Developer</span>.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-4 sm:gap-5 items-center font-mono animate__animated animate__fadeInRight">
+                        <a href="#contact" class="px-6 py-3 rounded-none text-center inline-flex gap-2.5 items-center justify-center bg-accent hover:bg-accent/80 transition-colors duration-300">
+                            <span class="text-sm sm:text-base font-semibold text-accent-ink">Kenali Saya</span>
+                            <i class="fa-solid fa-arrow-down text-sm text-accent-ink"></i>
+                        </a>
+                        <a href="#skills" class="px-6 py-3 rounded-none text-sm sm:text-base hover:bg-white/10 text-text text-center inline-flex gap-2.5 items-center justify-center transition-colors duration-300">
+                            <span>Lihat fokus saya</span>
+                            <svg class="size-4 text-accent" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div id="hero-footer" class="uppercase w-full text-[11px] sm:text-xs text-text font-font flex flex-row items-center justify-between gap-4 animate__animated animate__fadeInUp">
+                    <span class="shrink-0">subang, Indonesia</span>
+                    <span class="flex flex-row gap-3 items-center justify-end">
+                        <span class="block w-12 sm:w-18 h-[1.2px] bg-accent"></span>
+                        <span class="shrink-0">scroll to explore</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        
+        <div id="description" class=" w-full h-[570px] bg-panel" aria-label="description" aria-roledescription="section description or second hero description">
+            <div class="w-full h-4xl my-8 py-5 text-3xl lg:text-7xl text-wrap bg-gradient-to-r from-[oklch(75%_0.15_290)] via-[oklch(80%_0.12_240)] to-[oklch(54.6%_0.245_262.881)]  dark:to-[#c6f36b] bg-clip-text text-transparent inline-block text-center font-bold font-heading-alt">Nothing Fancy, Just Things I Love Making.</div>
+            <div class="my-5 text-xl lg:text-3xl">A little space where I share the things I enjoy creating, exploring, and experimenting with. From random ideas to small projects, everything here is part of a journey that keeps me curious and inspired. I'm always open to trying something new, learning along the way, and seeing where each idea takes me. Feel free to take a look around, explore my work, and enjoy the little things I've put together.</div>
+            <div class="w-full h-full">
+                
+            </div>
+        </div>
+        
+        
+        
+        <!-- main content section -->
+        <main id="main" class="w-full pt-12 sm:pt-16 pb-16 px-0 flex flex-col gap-y-8 md:gap-y-12 lg:gap-y-16" aria-label="main" aria-roledescription="main content section">
+            <section id="about" class="w-full mx-auto flex flex-col gap-y-6 md:gap-y-8 lg:gap-y-10" aria-label="about" aria-roledescription="about section">
+                <div id="section-title" class="w-full flex items-center gap-3 sm:gap-4" aria-label="section title" aria-roledescription="section for title">
+                    <div id="section-number" class="shrink-0 text-xs sm:text-sm md:text-base lg:text-xl text-accent font-mono"></div>
+                    <div class="flex-1 flex items-center gap-3">
+                        <span id="section-dash" class="flex-1 h-[2px] bg-slate-600/60"></span>
+                        <span class="shrink-0 text-xs sm:text-sm lg:text-lg text-accent font-light italic">About Me ─ Tentang diri saya</span>
+                    </div>
+                </div>
+                <div id="section-content" class="w-full flex flex-col gap-4 md:gap-6" aria-label="section content" aria-roledescription="section for content">
+                    <p id="section-overline" class="uppercase text-xs sm:text-sm md:text-base text-muted font-light font-mono tracking-[0.13em]">Sedang belajar, terus bertumbuh</p>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl leading-tight font-extrabold font-heading-alt">Saya percaya setiap hal besar dimulai dari <span class="text-accent">rasa ingin tau.</span></h2>
+                    <div id="container" class="w-full mt-2 p-5 sm:p-7 lg:p-10 bg-bg/50 rounded-none">
+                        
+                        <div id="profile" class="flex flex-col md:flex-row gap-6 md:gap-8 lg:gap-10 items-center md:items-start" aria-label="profile" aria-roledescription="profile container">
+                            <div id="portrait-wrap" class="shrink-0 flex flex-col items-center gap-3">
+                                <img src="./assets/image/mulya-profile.png" alt="profile" class="block w-56 sm:w-64 md:w-72 h-auto p-3 bg-bg rounded-none object-cover object-center aspect-3/4 saturate-[0.8]" />
+                                <span id="portrait-caption" class="block text-soft text-sm text-center font-light italic">Mulya / Mull</span>
+                            </div>
+                          
+                            <div id="bio" class="w-full flex flex-col gap-4 lg:gap-5 justify-center text-sm sm:text-base lg:text-lg text-muted font-normal leading-relaxed" aria-label="bio" aria-roledescription="bio profile">
+                                <p class="max-w-3xl">
+                                    Saya Mulya Hermawan, biasa dipanggil
+                                    <span class="text-hi font-semibold">Mulya</span> atau <span class="text-hi font-semibold">Mull</span>.
+                                    Saya adalah pelajar di SMK Negeri 1 Cipunagara, jurusan
+                                    <span class="bg-accent text-accent-ink px-1.5 py-0.5 rounded-none font-semibold">Teknik Komputer dan Jaringan (TKJ)</span>.
+                                </p>
+                                <p class="max-w-2xl">
+                                    Saat ini saya sedang membangun fondasi di dunia teknologi dan mengembangkan diri menuju karier sebagai
+                                    <span class="text-accent font-semibold italic">Frontend Developer</span>.
+                                    Target saya berikutnya adalah memahami pengembangan web secara menyeluruh hingga menjadi
+                                    <span class="text-accent font-semibold italic">Full-Stack Developer</span>.
+                                </p>
+                                <div id="badge" class="w-full pt-2 flex" aria-label="badge kicker" aria-roledescription="profile badge kicker">
+                                    <a href="mailto:mulyaflashboll@gmail.com?subject=Berkenalan%20&body=Halo....%20Saya%20ingin%20belajar%20dengan%20anda%2C%20dan%20ingin%20mengenal%20anda." class="inline-flex items-center gap-2 pb-1.5 text-xs sm:text-sm border-b border-solid border-line hover:border-accent text-ink hover:text-accent transition-colors">
+                                        <span class="font-semibold">Mari terhubung</span>
+                                        <svg class="size-3.5 text-accent" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25" />
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                      
+                        
+                      
+                        <div class="information" aria-label="information" aria-roledescription="profile information">
+                            
+                        </div>
+                    </div>
+                </div>
+                <div id="section-footer" class="" aria-label="section footer" aria-roledescription="section for footer">
+                    
+                </div>
+            </section>
+            
+            <section id="skills" class="w-full flex flex-col gap-y-6 md:gap-y-8 lg:gap-y-10" aria-label="skills" aria-roledescription="skills section">
+                <div id="section-title" class="w-full flex items-center gap-3 sm:gap-4" aria-label="section title" aria-roledescription="section for title">
+                    <div id="section-number" class="shrink-0 text-xs sm:text-sm md:text-base lg:text-xl text-accent font-mono"></div>
+                    <div class="flex-1 flex items-center gap-3">
+                        <span id="section-dash" class="flex-1 h-[2px] bg-slate-600/60"></span>
+                        <span class="shrink-0 text-xs sm:text-sm lg:text-lg text-accent font-light italic">Skills ─ Berbagai keahlian lainnya</span>
+                    </div>
+                </div>
+                <div id="section-content" class="w-full flex flex-col gap-6 sm:gap-8 lg:gap-10" aria-label="section content" aria-roledescription="section for content">
+                    <p class="uppercase text-xs sm:text-sm md:text-base text-muted font-light font-mono tracking-[0.13em]">my learning path</p>
+                    <div class="w-full flex flex-col gap-8 lg:gap-12">
+                        <div class="w-full flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-8">
+                            <div class="flex flex-col gap-1 text-2xl sm:text-3xl lg:text-4xl xl:text-5xl leading-tight font-extrabold font-heading-alt">
+                                <span>Belajar hari ini</span>
+                                <span class="text-accent">Membangun hari esok.</span>
+                            </div>
+                            <p class="max-w-md text-soft text-sm sm:text-base lg:text-lg leading-relaxed">Saya sedang menyiapkan diri selangkah demi selangkah. Ini adalah area yang ingin terus saya pelajari dan dalami.</p>
+                        </div>
+
+                        <div class="lg:flex lg:gap-x-4 w-full">
+                        <div id="learning-path lg:grow-1" class="w-full flex flex-col gap-6">
+                            <div class="w-full px-6 py-4 lg:px-8 lg:py-5 bg-accent/80 rounded-none flex items-center">
+                                <div class="text-base sm:text-lg lg:text-xl text-slate-900 font-bold uppercase tracking-wide">Learning Path</div>
+                            </div>
+                            
+                            <!-- for mobile -->
+                            <div class="w-full lg:hidden ">
+                                <!-- timeline container (timeline track) -->
+                                
+                                <div class="w-full relative pl-8 sm:pl-10 flex flex-col gap-6 before:content-[''] before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-[2px] before:bg-accent/70">
+                                    
+                                    <!-- timeline items (timeline node) -->
+                                    <div class="w-full p-4 sm:p-5 bg-bg/40 border border-line/60 rounded-none relative flex flex-col gap-3 before:content-[''] before:absolute after:absolute before:-left-[26px] sm:before:-left-[34px] after:-left-[30px] sm:after:-left-[38px] before:top-5 after:top-4 before:h-3 after:h-5 before:w-3 after:w-5 before:rounded-none after:rounded-none before:bg-accent after:bg-accent/35">
+                                        <!-- timeline content (timeline order list) -->
+                                        <!-- timeline head -->
+                                        <div class="flex gap-4 items-center justify-between">
+                                            
+                                            <div class="flex gap-3 items-center">
+                                                <!-- timeline icon -->
+                                                <i class="fa-brands fa-html5 fa-xl text-accent"></i>
+                                                <div>
+                                                    <!-- timeline title -->
+                                                    <span class="block text-sm font-semibold text-hi dark:text-accent uppercase">html</span>
+                                                    <!-- timeline sub title -->
+                                                    <span class="block text-xs text-muted">Hyper Text Markup Language</span>
+                                                </div>
+                                            </div>
+                                            <!-- timeline date -->
+                                            <div class="shrink-0 text-xs text-muted font-mono">06/04/2023+</div>
+                                        </div>
+                                        
+                                        <!-- timeline body -->
+                                        <div class="w-full">
+                                            <p class="text-sm text-ink leading-relaxed">
+                                                saya belajar html dasar, mulai dari text formatting, sizing, table, hingga form.
+                                                saya juga belajar tentang color dan layouting.
+                                                bagi saya, sebagai pengalaman pertama, ini cukup menyenangkan dan seru. dan saya menyukainya! 
+                                            </p>
+                                        </div>
+
+                                        <div class="w-full h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent"></div>
+                                          
+                                        <!-- timeline footer -->
+                                        <div class="w-full">
+                                            <p class="text-xs text-muted font-mono">@footer</p>
+                                        </div>
+                                    </div>
+                                    <!-- timeline items (timeline node) -->
+                                    <div class="w-full p-4 sm:p-5 bg-bg/40 border border-line/60 rounded-none relative flex flex-col gap-3 before:content-[''] before:absolute after:absolute before:-left-[26px] sm:before:-left-[34px] after:-left-[30px] sm:after:-left-[38px] before:top-5 after:top-4 before:h-3 after:h-5 before:w-3 after:w-5 before:rounded-none after:rounded-none before:bg-accent after:bg-accent/35">
+                                        <!-- timeline content (timeline order list) -->
+                                        <!-- timeline head -->
+                                        <div class="flex gap-4 items-center justify-between">
+                                            
+                                            <div class="flex gap-3 items-center">
+                                                <!-- timeline icon -->
+                                                <i class="fa-brands fa-html5 fa-xl text-accent"></i>
+                                                <div>
+                                                    <!-- timeline title -->
+                                                    <span class="block text-sm font-semibold text-hi dark:text-accent uppercase">html</span>
+                                                    <!-- timeline sub title -->
+                                                    <span class="block text-xs text-muted">Hyper Text Markup Language</span>
+                                                </div>
+                                            </div>
+                                            <!-- timeline date -->
+                                            <div class="shrink-0 text-xs text-muted font-mono">06/04/2023+</div>
+                                        </div>
+                                        
+                                        <!-- timeline body -->
+                                        <div class="w-full">
+                                            <p class="text-sm text-ink leading-relaxed">
+                                                saya belajar html dasar, mulai dari text formatting, sizing, table, hingga form.
+                                                saya juga belajar tentang color dan layouting.
+                                                bagi saya, sebagai pengalaman pertama, ini cukup menyenangkan dan seru. dan saya menyukainya! 
+                                            </p>
+                                        </div>
+
+                                        <div class="w-full h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent"></div>
+                                          
+                                        <!-- timeline footer -->
+                                        <div class="w-full">
+                                            <p class="text-xs text-muted font-mono">@footer</p>
+                                        </div>
+                                    </div>
+                                    <!-- timeline items (timeline node) -->
+                                    <div class="w-full p-4 sm:p-5 bg-bg/40 border border-line/60 rounded-none relative flex flex-col gap-3 before:content-[''] before:absolute after:absolute before:-left-[26px] sm:before:-left-[34px] after:-left-[30px] sm:after:-left-[38px] before:top-5 after:top-4 before:h-3 after:h-5 before:w-3 after:w-5 before:rounded-none after:rounded-none before:bg-accent after:bg-accent/35">
+                                        <!-- timeline content (timeline order list) -->
+                                        <!-- timeline head -->
+                                        <div class="flex gap-4 items-center justify-between">
+                                            
+                                            <div class="flex gap-3 items-center">
+                                                <!-- timeline icon -->
+                                                <i class="fa-brands fa-html5 fa-xl text-accent"></i>
+                                                <div>
+                                                    <!-- timeline title -->
+                                                    <span class="block text-sm font-semibold text-hi dark:text-accent uppercase">html</span>
+                                                    <!-- timeline sub title -->
+                                                    <span class="block text-xs text-muted">Hyper Text Markup Language</span>
+                                                </div>
+                                            </div>
+                                            <!-- timeline date -->
+                                            <div class="shrink-0 text-xs text-muted font-mono">06/04/2023+</div>
+                                        </div>
+                                        
+                                        <!-- timeline body -->
+                                        <div class="w-full">
+                                            <p class="text-sm text-ink leading-relaxed">
+                                                saya belajar html dasar, mulai dari text formatting, sizing, table, hingga form.
+                                                saya juga belajar tentang color dan layouting.
+                                                bagi saya, sebagai pengalaman pertama, ini cukup menyenangkan dan seru. dan saya menyukainya! 
+                                            </p>
+                                        </div>
+
+                                        <div class="w-full h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent"></div>
+                                          
+                                        <!-- timeline footer -->
+                                        <div class="w-full">
+                                            <p class="text-xs text-muted font-mono">@footer</p>
+                                        </div>
+                                    </div>
+                                    <!-- timeline items (timeline node) -->
+                                    <div class="w-full p-4 sm:p-5 bg-bg/40 border border-line/60 rounded-none relative flex flex-col gap-3 before:content-[''] before:absolute after:absolute before:-left-[26px] sm:before:-left-[34px] after:-left-[30px] sm:after:-left-[38px] before:top-5 after:top-4 before:h-3 after:h-5 before:w-3 after:w-5 before:rounded-none after:rounded-none before:bg-accent after:bg-accent/35">
+                                        <!-- timeline content (timeline order list) -->
+                                        <!-- timeline head -->
+                                        <div class="flex gap-4 items-center justify-between">
+                                            
+                                            <div class="flex gap-3 items-center">
+                                                <!-- timeline icon -->
+                                                <i class="fa-brands fa-html5 fa-xl text-accent"></i>
+                                                <div>
+                                                    <!-- timeline title -->
+                                                    <span class="block text-sm font-semibold text-hi dark:text-accent uppercase">html</span>
+                                                    <!-- timeline sub title -->
+                                                    <span class="block text-xs text-muted">Hyper Text Markup Language</span>
+                                                </div>
+                                            </div>
+                                            <!-- timeline date -->
+                                            <div class="shrink-0 text-xs text-muted font-mono">06/04/2023+</div>
+                                        </div>
+                                        
+                                        <!-- timeline body -->
+                                        <div class="w-full">
+                                            <p class="text-sm text-ink leading-relaxed">
+                                                saya belajar html dasar, mulai dari text formatting, sizing, table, hingga form.
+                                                saya juga belajar tentang color dan layouting.
+                                                bagi saya, sebagai pengalaman pertama, ini cukup menyenangkan dan seru. dan saya menyukainya! 
+                                            </p>
+                                        </div>
+
+                                        <div class="w-full h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent"></div>
+                                          
+                                        <!-- timeline footer -->
+                                        <div class="w-full">
+                                            <p class="text-xs text-muted font-mono">@footer</p>
+                                        </div>
+                                    </div>
+                                    <!-- timeline items (timeline node) -->
+                                    <div class="w-full p-4 sm:p-5 bg-bg/40 border border-line/60 rounded-none relative flex flex-col gap-3 before:content-[''] before:absolute after:absolute before:-left-[26px] sm:before:-left-[34px] after:-left-[30px] sm:after:-left-[38px] before:top-5 after:top-4 before:h-3 after:h-5 before:w-3 after:w-5 before:rounded-none after:rounded-none before:bg-accent after:bg-accent/35">
+                                        <!-- timeline content (timeline order list) -->
+                                        <!-- timeline head -->
+                                        <div class="flex gap-4 items-center justify-between">
+                                            
+                                            <div class="flex gap-3 items-center">
+                                                <!-- timeline icon -->
+                                                <i class="fa-brands fa-html5 fa-xl text-accent"></i>
+                                                <div>
+                                                    <!-- timeline title -->
+                                                    <span class="block text-sm font-semibold text-hi dark:text-accent uppercase">html</span>
+                                                    <!-- timeline sub title -->
+                                                    <span class="block text-xs text-muted">Hyper Text Markup Language</span>
+                                                </div>
+                                            </div>
+                                            <!-- timeline date -->
+                                            <div class="shrink-0 text-xs text-muted font-mono">06/04/2023+</div>
+                                        </div>
+                                        
+                                        <!-- timeline body -->
+                                        <div class="w-full">
+                                            <p class="text-sm text-ink leading-relaxed">
+                                                saya belajar html dasar, mulai dari text formatting, sizing, table, hingga form.
+                                                saya juga belajar tentang color dan layouting.
+                                                bagi saya, sebagai pengalaman pertama, ini cukup menyenangkan dan seru. dan saya menyukainya! 
+                                            </p>
+                                        </div>
+
+                                        <div class="w-full h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent"></div>
+                                          
+                                        <!-- timeline footer -->
+                                        <div class="w-full">
+                                            <p class="text-xs text-muted font-mono">@footer</p>
+                                        </div>
+                                    </div>
+                                    <!-- timeline items (timeline node) -->
+                                    <div class="w-full p-4 sm:p-5 bg-bg/40 border border-line/60 rounded-none relative flex flex-col gap-3 before:content-[''] before:absolute after:absolute before:-left-[26px] sm:before:-left-[34px] after:-left-[30px] sm:after:-left-[38px] before:top-5 after:top-4 before:h-3 after:h-5 before:w-3 after:w-5 before:rounded-none after:rounded-none before:bg-accent after:bg-accent/35">
+                                        <!-- timeline content (timeline order list) -->
+                                        <!-- timeline head -->
+                                        <div class="flex gap-4 items-center justify-between">
+                                            
+                                            <div class="flex gap-3 items-center">
+                                                <!-- timeline icon -->
+                                                <i class="fa-brands fa-html5 fa-xl text-accent"></i>
+                                                <div>
+                                                    <!-- timeline title -->
+                                                    <span class="block text-sm font-semibold text-hi dark:text-accent uppercase">html</span>
+                                                    <!-- timeline sub title -->
+                                                    <span class="block text-xs text-muted">Hyper Text Markup Language</span>
+                                                </div>
+                                            </div>
+                                            <!-- timeline date -->
+                                            <div class="shrink-0 text-xs text-muted font-mono">06/04/2023+</div>
+                                        </div>
+                                        
+                                        <!-- timeline body -->
+                                        <div class="w-full">
+                                            <p class="text-sm text-ink leading-relaxed">
+                                                saya belajar html dasar, mulai dari text formatting, sizing, table, hingga form.
+                                                saya juga belajar tentang color dan layouting.
+                                                bagi saya, sebagai pengalaman pertama, ini cukup menyenangkan dan seru. dan saya menyukainya! 
+                                            </p>
+                                        </div>
+
+                                        <div class="w-full h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent"></div>
+                                          
+                                        <!-- timeline footer -->
+                                        <div class="w-full">
+                                            <p class="text-xs text-muted font-mono">@footer</p>
+                                        </div>
+                                    </div>
+                                    <!-- timeline items (timeline node) -->
+                                    <div class="w-full p-4 sm:p-5 bg-bg/40 border border-line/60 rounded-none relative flex flex-col gap-3 before:content-[''] before:absolute after:absolute before:-left-[26px] sm:before:-left-[34px] after:-left-[30px] sm:after:-left-[38px] before:top-5 after:top-4 before:h-3 after:h-5 before:w-3 after:w-5 before:rounded-none after:rounded-none before:bg-accent after:bg-accent/35">
+                                        <!-- timeline content (timeline order list) -->
+                                        <!-- timeline head -->
+                                        <div class="flex gap-4 items-center justify-between">
+                                            
+                                            <div class="flex gap-3 items-center">
+                                                <!-- timeline icon -->
+                                                <i class="fa-brands fa-html5 fa-xl text-accent"></i>
+                                                <div>
+                                                    <!-- timeline title -->
+                                                    <span class="block text-sm font-semibold text-hi dark:text-accent uppercase">html</span>
+                                                    <!-- timeline sub title -->
+                                                    <span class="block text-xs text-muted">Hyper Text Markup Language</span>
+                                                </div>
+                                            </div>
+                                            <!-- timeline date -->
+                                            <div class="shrink-0 text-xs text-muted font-mono">06/04/2023+</div>
+                                        </div>
+                                        
+                                        <!-- timeline body -->
+                                        <div class="w-full">
+                                            <p class="text-sm text-ink leading-relaxed">
+                                                saya belajar html dasar, mulai dari text formatting, sizing, table, hingga form.
+                                                saya juga belajar tentang color dan layouting.
+                                                bagi saya, sebagai pengalaman pertama, ini cukup menyenangkan dan seru. dan saya menyukainya! 
+                                            </p>
+                                        </div>
+
+                                        <div class="w-full h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent"></div>
+                                          
+                                        <!-- timeline footer -->
+                                        <div class="w-full">
+                                            <p class="text-xs text-muted font-mono">@footer</p>
+                                        </div>
+                                    </div>
+                                    <!-- timeline items (timeline node) -->
+                                    <div class="w-full p-4 sm:p-5 bg-bg/40 border border-line/60 rounded-none relative flex flex-col gap-3 before:content-[''] before:absolute after:absolute before:-left-[26px] sm:before:-left-[34px] after:-left-[30px] sm:after:-left-[38px] before:top-5 after:top-4 before:h-3 after:h-5 before:w-3 after:w-5 before:rounded-none after:rounded-none before:bg-accent after:bg-accent/35">
+                                        <!-- timeline content (timeline order list) -->
+                                        <!-- timeline head -->
+                                        <div class="flex gap-4 items-center justify-between">
+                                            
+                                            <div class="flex gap-3 items-center">
+                                                <!-- timeline icon -->
+                                                <i class="fa-brands fa-html5 fa-xl text-accent"></i>
+                                                <div>
+                                                    <!-- timeline title -->
+                                                    <span class="block text-sm font-semibold text-hi dark:text-accent uppercase">html</span>
+                                                    <!-- timeline sub title -->
+                                                    <span class="block text-xs text-muted">Hyper Text Markup Language</span>
+                                                </div>
+                                            </div>
+                                            <!-- timeline date -->
+                                            <div class="shrink-0 text-xs text-muted font-mono">06/04/2023+</div>
+                                        </div>
+                                        
+                                        <!-- timeline body -->
+                                        <div class="w-full">
+                                            <p class="text-sm text-ink leading-relaxed">
+                                                saya belajar html dasar, mulai dari text formatting, sizing, table, hingga form.
+                                                saya juga belajar tentang color dan layouting.
+                                                bagi saya, sebagai pengalaman pertama, ini cukup menyenangkan dan seru. dan saya menyukainya! 
+                                            </p>
+                                        </div>
+
+                                        <div class="w-full h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent"></div>
+                                          
+                                        <!-- timeline footer -->
+                                        <div class="w-full">
+                                            <p class="text-xs text-muted font-mono">@footer</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- for laptop/desktop -->
+                            <div class="hidden w-full mx-auto lg:block">
+                                <div class="w-full lg:flex flex-wrap gap-1 justify-between">
+                                    
+                                    <div class="w-lg h-lg p-5 bg-bg/40 border border-line/60 rounded-none relative flex flex-col gap-3 ">
+                                        <div class="lg:flex gap-4 items-center justify-between">
+                                            <div class="lg:flex gap-3 items-center">
+                                                <i class="fa-brands fa-html5 fa-xl text-accent"></i>
+                                                <div>
+                                                    <span class="block text-sm font-semibold text-hi dark:text-accent uppercase">html</span>
+                                                    <span class="block text-xs text-muted">Hyper Text Markup Language</span>
+                                                </div>
+                                            </div>
+                                            <div class="shrink-0 text-xs text-muted font-mono">06/04/2023+</div>
+                                        </div>
+                                        
+                                        <div class="">
+                                            <p class="text-sm text-ink leading-relaxed">
+                                                saya belajar html dasar, mulai dari text formatting, sizing, table, hingga form.
+                                                saya juga belajar tentang color dan layouting.
+                                                bagi saya, sebagai pengalaman pertama, ini cukup menyenangkan dan seru. dan saya menyukainya! 
+                                            </p>
+                                        </div>
+
+                                        <div class=" h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent"></div>
+                                          
+                                        <div class="">
+                                            <p class="text-xs text-muted font-mono">@footer</p>
+                                        </div>
+                                    </div>
+                                    <div class="w-80 h-lg p-5 bg-bg/40 border border-line/60 rounded-none relative flex flex-col gap-3 ">
+                                        <div class="lg:flex gap-4 items-center justify-between">
+                                            <div class="lg:flex gap-3 items-center">
+                                                <i class="fa-brands fa-html5 fa-xl text-accent"></i>
+                                                <div>
+                                                    <span class="block text-sm font-semibold text-hi dark:text-accent uppercase">html</span>
+                                                    <span class="block text-xs text-muted">Hyper Text Markup Language</span>
+                                                </div>
+                                            </div>
+                                            <div class="shrink-0 text-xs text-muted font-mono">06/04/2023+</div>
+                                        </div>
+                                        
+                                        <div class="">
+                                            <p class="text-sm text-ink leading-relaxed">
+                                                saya belajar html dasar, mulai dari text formatting, sizing, table, hingga form.
+                                                saya juga belajar tentang color dan layouting.
+                                                bagi saya, sebagai pengalaman pertama, ini cukup menyenangkan dan seru. dan saya menyukainya! 
+                                            </p>
+                                        </div>
+
+                                        <div class=" h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent"></div>
+                                          
+                                        <div class="">
+                                            <p class="text-xs text-muted font-mono">@footer</p>
+                                        </div>
+                                    </div>
+                                    <div class="w-80 h-lg p-5 bg-bg/40 border border-line/60 rounded-none relative flex flex-col gap-3 ">
+                                        <div class="lg:flex gap-4 items-center justify-between">
+                                            <div class="lg:flex gap-3 items-center">
+                                                <i class="fa-brands fa-html5 fa-xl text-accent"></i>
+                                                <div>
+                                                    <span class="block text-sm font-semibold text-hi dark:text-accent uppercase">html</span>
+                                                    <span class="block text-xs text-muted">Hyper Text Markup Language</span>
+                                                </div>
+                                            </div>
+                                            <div class="shrink-0 text-xs text-muted font-mono">06/04/2023+</div>
+                                        </div>
+                                        
+                                        <div class="">
+                                            <p class="text-sm text-ink leading-relaxed">
+                                                saya belajar html dasar, mulai dari text formatting, sizing, table, hingga form.
+                                                saya juga belajar tentang color dan layouting.
+                                                bagi saya, sebagai pengalaman pertama, ini cukup menyenangkan dan seru. dan saya menyukainya! 
+                                            </p>
+                                        </div>
+
+                                        <div class=" h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent"></div>
+                                          
+                                        <div class="">
+                                            <p class="text-xs text-muted font-mono">@footer</p>
+                                        </div>
+                                    </div>
+                                    <div class="w-lg h-lg  p-5 bg-bg/40 border border-line/60 rounded-none relative flex flex-col gap-3 ">
+                                        <div class="lg:flex gap-4 items-center justify-between">
+                                            <div class="lg:flex gap-3 items-center">
+                                                <i class="fa-brands fa-html5 fa-xl text-accent"></i>
+                                                <div>
+                                                    <span class="block text-sm font-semibold text-hi dark:text-accent uppercase">html</span>
+                                                    <span class="block text-xs text-muted">Hyper Text Markup Language</span>
+                                                </div>
+                                            </div>
+                                            <div class="shrink-0 text-xs text-muted font-mono">06/04/2023+</div>
+                                        </div>
+                                        
+                                        <div class="">
+                                            <p class="text-sm text-ink leading-relaxed">
+                                                saya belajar html dasar, mulai dari text formatting, sizing, table, hingga form.
+                                                saya juga belajar tentang color dan layouting.
+                                                bagi saya, sebagai pengalaman pertama, ini cukup menyenangkan dan seru. dan saya menyukainya! 
+                                            </p>
+                                        </div>
+
+                                        <div class=" h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent"></div>
+                                          
+                                        <div class="">
+                                            <p class="text-xs text-muted font-mono">@footer</p>
+                                        </div>
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="roodmap-path lg:grow-1" class="w-full flex flex-col gap-6">
+                            <div class="w-full px-6 py-4 lg:px-8 lg:py-5 bg-accent/80 rounded-none flex items-center">
+                                <div class="text-base sm:text-lg lg:text-xl text-slate-900 font-bold uppercase tracking-wide">Roadmap Path</div>
+                            </div>
+                            <!-- for mobile -->
+                            <div class="w-full lg:hidden">
+                                <div class="flex flex-col gap-4">
+                                    <div class="text-base sm:text-lg text-ink font-bold uppercase">Frontend</div> <!-- categories -->
+                                    <div class="p-5 border border-line rounded-none bg-bg/40 flex flex-col gap-3">
+                                        <div class="text-base font-semibold text-ink">React</div> <!-- title/technologies -->
+                                        <p class="text-sm text-muted">Belajar React</p> <!-- paragraph/text -->
+                                        <!-- tags -->
+                                        <div class="flex flex-wrap gap-2 text-xs text-tag pt-1">
+                                            <div class="px-3 py-1.5 border border-line rounded-none">Web Development</div>
+                                            <div class="px-3 py-1.5 border border-line rounded-none">Frontend Framework</div>
+                                            <div class="px-3 py-1.5 border border-line rounded-none">React</div>
+                                        </div> 
+                                    </div>
+                                    <div class="text-base sm:text-lg text-ink font-bold uppercase mt-2">Backend</div> <!-- categories -->
+                                    <div class="p-5 border border-line rounded-none bg-bg/40 flex flex-col gap-3">
+                                        <div class="text-base font-semibold text-ink">Express</div> <!-- title/technologies -->
+                                        <p class="text-sm text-muted">Belajar Express</p> <!-- paragraph/text -->
+                                        <!-- tags -->
+                                        <div class="flex flex-wrap gap-2 text-xs text-tag pt-1">
+                                            <div class="px-3 py-1.5 border border-line rounded-none">Web Development</div>
+                                            <div class="px-3 py-1.5 border border-line rounded-none">JS</div>
+                                            <div class="px-3 py-1.5 border border-line rounded-none">Backend Framework</div>
+                                        </div> 
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- for laptop/desktop -->
+                            <div class="w-full hidden lg:block">
+                                <div class="w-full grid grid-cols-2 gap-6">
+                                    <div class="flex flex-col gap-4">
+                                        <div id="categoryProgramming" class="text-lg text-ink font-bold uppercase">Language Programming</div>
+                                        <div class="p-6 border border-line rounded-none bg-bg/40 flex flex-col gap-4">
+                                            <div class="text-lg font-semibold text-ink pb-2 border-b border-line">Javascript</div>
+                                            <p class="text-sm text-muted leading-relaxed">Belajar javascript dari dasar sampai OOP, dan hingga ke DOM.</p>
+                                            <div class="flex flex-wrap gap-2 pt-1 text-xs text-tag">
+                                                <div class="px-3 py-1.5 border border-line rounded-none">DOM Manipulation</div>
+                                                <div class="px-3 py-1.5 border border-line rounded-none">Programming</div>
+                                                <div class="px-3 py-1.5 border border-line rounded-none">Web Programming</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="flex flex-col gap-4">
+                                        <div id="categoryFramework" class="text-lg text-ink font-bold uppercase">Framework</div>
+                                        <div class="p-6 border border-line rounded-none bg-bg/40 flex flex-col gap-4">
+                                            <div class="text-lg font-semibold text-ink pb-2 border-b border-line">React</div>
+                                            <p class="text-sm text-muted leading-relaxed">Belajar React untuk membangun antarmuka web modern dan interaktif.</p>
+                                            <div class="flex flex-wrap gap-2 pt-1 text-xs text-tag">
+                                                <div class="px-3 py-1.5 border border-line rounded-none">Web Development</div>
+                                                <div class="px-3 py-1.5 border border-line rounded-none">Programming</div>
+                                                <div class="px-3 py-1.5 border border-line rounded-none">Frontend Framework</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                        </div>
+                        </div>
+                        
+                    </div>
+                    <div id="" class="">
+                        
+                    </div>
+                </div>
+                <div id="section-footer" class="" aria-label="section footer" aria-roledescription="section for footer">
+                    
+                </div>
+            </section>
+          
+            <section id="project" class="w-full flex flex-col gap-y-6 md:gap-y-8 lg:gap-y-10" aria-label="project" aria-roledescription="project section">
+                <div id="section-title" class="w-full flex items-center gap-3 sm:gap-4" aria-label="section title" aria-roledescription="section for title">
+                    <div id="section-number" class="shrink-0 text-xs sm:text-sm md:text-base lg:text-xl text-accent font-mono"></div>
+                    <div class="flex-1 flex items-center gap-3">
+                        <span id="section-dash" class="flex-1 h-[2px] bg-slate-600/60"></span>
+                        <span class="shrink-0 text-xs sm:text-sm lg:text-lg text-accent font-light italic">Project ─ Lihat kerja saya</span>
+                    </div>
+                </div>
+                <div id="section-content" class="w-full py-6 flex flex-col items-center justify-between" aria-label="section content" aria-roledescription="section for content">
+                    <div class="w-[375px] lg:w-[500px] sm:h-[480px] h-[480px] lg:h-[450px] border border-line rounded-sm overflow-hidden">
+                        <div class="w-full h-[40%] rounded-t-sm overflow-hidden">
+                            <img class="w-full h-full object-cover" alt="" src="./assets/image/thumbnail/thumbnail_portofolio.png" />
+                        </div>
+                        <div class="w-full h-[55%] p-1 flex flex-col items-start justify-around">
+                            <div class="w-full my-3 text-left text-accent "><span class="text-lg lg:text-2xl font-bold">Mulya Hermawan</span> – <span class="text-md lg:text-lg italic">Personal Portfolio Website</span></div>
+                            <p class="w-full text-[10.5px] md:text-sm lg:text-md text-muted">
+                                Website portofolio pribadi yang dirancang untuk memperkenalkan diri, menampilkan perjalanan belajar, keterampilan, dan karya saya di bidang teknologi. Mengusung desain modern dengan konsep Dark Futuristic, kombinasi warna navy, hitam, dan neon green, serta tampilan responsif untuk memberikan pengalaman pengguna yang menarik di berbagai perangkat.
+                                Project ini menjadi wadah untuk menunjukkan proses perkembangan saya sebagai pelajar Teknik Komputer dan Jaringan yang sedang mendalami dunia Frontend Development dengan tujuan menjadi Full-Stack Developer.
+                            </p>
+                            <div class="w-full text-[9px] lg:text-md flex wrap border border-line">
+                                <span class="mx-2 p-[2px] text-accent bg-accent/30 hover:bg-accent/45 border border-accent/60 rounded-full">ui design</span>
+                                <span class="mx-2 p-[2px] text-accent bg-accent/30 hover:bg-accent/45 border border-accent/60 rounded-full">personal portfolio</span>
+                                <span class="mx-2 p-[2px] text-accent bg-accent/30 hover:bg-accent/45 border border-accent/60 rounded-full">web development</span>
+                                <span class="mx-2 p-[2px] text-accent bg-accent/30 hover:bg-accent/45 border border-accent/60 rounded-full">responsive design</span>
+                            </div>
+                        </div>
+                        <hr class="bg-line text-line bg-clip-text ">
+                        <div class="w-full h-[5%] text-sm text-soft flex gap-x-2 items-center ">
+                            <span class="w-[50%] mx-3 flex gap-x-2 justify-start italic">Personal Portofolio</span>
+                            <span class="w-[50%] mx-3 flex gap-x-2 justify-end font-bold">2026</span>
+                        </div>
+                    </div>
+                    
+                </div>
+                <div id="section-footer" class="" aria-label="section footer" aria-roledescription="section for footer">
+                    
+                </div>
+            </section>
+          
+            <section id="contact" class="w-full flex flex-col gap-y-6 md:gap-y-8 lg:gap-y-10" aria-label="contact" aria-roledescription="contact section">
+                <div id="section-title" class="w-full flex items-center gap-3 sm:gap-4" aria-label="section title" aria-roledescription="section for title">
+                    <div id="section-number" class="shrink-0 text-xs sm:text-sm md:text-base lg:text-xl text-accent font-mono"></div>
+                    <div class="flex-1 flex items-center gap-3">
+                        <span id="section-dash" class="flex-1 h-[2px] bg-slate-600/60"></span>
+                        <span class="shrink-0 text-xs sm:text-sm lg:text-lg text-accent font-light italic">Contact ─ Hubungi saya</span>
+                    </div>
+                </div>
+                <div id="section-content" class="w-full flex flex-col gap-6 sm:gap-8 items-center" aria-label="section content" aria-roledescription="section for content">
+                    <div class="text-center flex flex-col gap-2">
+                        <h2 class="text-3xl sm:text-4xl lg:text-5xl text-ink font-heading-alt font-extrabold">Hubungi <span class="text-accent">Saya</span></h2>
+                        <p class="text-sm sm:text-base text-muted max-w-lg mx-auto">Tertarik berdiskusi, belajar bareng, atau berkolaborasi? Kirimkan pesan Anda melalui formulir di bawah ini.</p>
+                    </div>
+
+                    <div class="w-full max-w-lg lg:max-w-4xl grid grid-cols-1 lg:grid-cols-5 gap-6 lg:gap-8 p-6 sm:p-8 lg:p-10 border border-line rounded-none bg-bg/60 shadow-sm">
+                        <!-- Info & Sosial -->
+                        <div class="lg:col-span-2 flex flex-col justify-between gap-6">
+                            <div class="flex flex-col gap-4">
+                                <span class="w-fit px-3.5 py-1.5 text-xs font-semibold tracking-wide text-accent bg-accent/15 border border-accent/40 rounded-none uppercase">Kontak Saya</span>
+                                <h3 class="text-xl sm:text-2xl font-bold text-ink">Kontak &amp; Informasi</h3>
+                                <p class="text-sm text-muted leading-relaxed">Pilih cara yang paling nyaman untuk menghubungi saya. Saya akan berusaha membalas secepatnya.</p>
+                            </div>
+
+                            <div class="flex flex-col gap-3 text-sm">
+                                <a href="mailto:mulyaflashboll@gmail.com" class="flex items-center gap-3 p-3 rounded-none bg-panel border border-line hover:border-accent transition-colors">
+                                    <span class="w-9 h-9 shrink-0 rounded-none bg-accent/15 text-accent flex items-center justify-center">
+                                        <i class="fa-solid fa-envelope"></i>
+                                    </span>
+                                    <span class="min-w-0">
+                                        <span class="block text-xs text-muted">Email</span>
+                                        <span class="block text-ink font-medium truncate">mulyaflashboll@gmail.com</span>
+                                    </span>
+                                </a>
+                                <div class="flex items-center gap-3 p-3 rounded-none bg-panel border border-line">
+                                    <span class="w-9 h-9 shrink-0 rounded-none bg-accent/15 text-accent flex items-center justify-center">
+                                        <i class="fa-solid fa-location-dot"></i>
+                                    </span>
+                                    <span>
+                                        <span class="block text-xs text-muted">Lokasi</span>
+                                        <span class="block text-ink font-medium">Subang, Indonesia</span>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col gap-3">
+                                <div class="text-xs text-muted flex items-center gap-3 before:content-[''] after:content-[''] before:flex-1 after:flex-1 before:h-px after:h-px before:bg-line after:bg-line">atau hubungi saya</div>
+                                <div class="flex items-center justify-center lg:justify-start gap-3">
+                                    <a href="mailto:mulyaflashboll@gmail.com" aria-label="Email" class="w-10 h-10 rounded-none bg-panel border border-line text-ink hover:text-accent hover:border-accent flex items-center justify-center transition-colors">
+                                        <i class="fa-solid fa-envelope text-base"></i>
+                                    </a>
+                                    <a href="#" aria-label="GitHub" class="w-10 h-10 rounded-none bg-panel border border-line text-ink hover:text-accent hover:border-accent flex items-center justify-center transition-colors">
+                                        <i class="fa-brands fa-github text-base"></i>
+                                    </a>
+                                    <a href="#" aria-label="Instagram" class="w-10 h-10 rounded-none bg-panel border border-line text-ink hover:text-accent hover:border-accent flex items-center justify-center transition-colors">
+                                        <i class="fa-brands fa-instagram text-base"></i>
+                                    </a>
+                                    <a href="#" aria-label="LinkedIn" class="w-10 h-10 rounded-none bg-panel border border-line text-ink hover:text-accent hover:border-accent flex items-center justify-center transition-colors">
+                                        <i class="fa-brands fa-linkedin-in text-base"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Form -->
+                        <form id="contact-form" action="/submit" method="post" class="lg:col-span-3 flex flex-col gap-4">
+                            <div class="flex flex-col gap-1.5">
+                                <label for="name" class="text-xs sm:text-sm font-medium text-ink">Nama</label>
+                                <input class="w-full px-4 py-3 text-sm text-ink placeholder:text-soft bg-panel border border-line rounded-none focus:border-accent focus:ring-2 focus:ring-accent/25 transition-all" type="text" name="name" id="name" placeholder="Nama lengkap Anda" required>
+                            </div>
+                            <div class="flex flex-col gap-1.5">
+                                <label for="email" class="text-xs sm:text-sm font-medium text-ink">Email</label>
+                                <input class="w-full px-4 py-3 text-sm text-ink placeholder:text-soft bg-panel border border-line rounded-none focus:border-accent focus:ring-2 focus:ring-accent/25 transition-all" id="email" name="email" type="email" autocomplete="email" placeholder="example@gmail.com" required>
+                            </div>
+                            <div class="flex flex-col gap-1.5">
+                                <label for="message" class="text-xs sm:text-sm font-medium text-ink">Pesan</label>
+                                <textarea class="w-full min-h-[130px] px-4 py-3 text-sm text-ink placeholder:text-soft bg-panel border border-line rounded-none resize-y focus:border-accent focus:ring-2 focus:ring-accent/25 transition-all" id="message" name="message" rows="4" placeholder="Tulis pesan Anda..." required></textarea>
+                            </div>
+                            <button type="submit" class="w-full mt-1 py-3 px-6 inline-flex items-center justify-center gap-2 text-sm sm:text-base font-semibold text-accent-ink bg-accent hover:bg-accent/85 rounded-none transition-colors cursor-pointer">
+                                <span>Kirim Pesan</span>
+                                <i class="fa-solid fa-paper-plane text-xs"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                <div id="section-footer" class="" aria-label="section footer" aria-roledescription="section for footer">
+                    
+                </div>
+            </section>
+            
+            
+        </main>
+        
+        <footer class="w-full py-5 px-4 text-center text-xs sm:text-sm text-muted bg-header-bg border-t border-line/40 backdrop-blur-sm" aria-label="footer" aria-roledescription="section for footer">
+            &copy; 2026 MULYA HERMAWAN
+        </footer>
+    </div>
+    
+    
+    <script src="./script.js"></script>
+</body>
+
+</html>
